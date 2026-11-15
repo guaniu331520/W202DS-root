@@ -471,13 +471,21 @@ android.clients.google.com/74.125.203.102 (port 443) after 25000ms
 临时验证可用（**拔线即失效，会导致设备网络半瘫，测完务必清除**）：
 
 ```bash
-adb reverse tcp:端口 tcp:端口     #端口为PC代理开放的端口根据代理自行填入
-adb shell settings put global http_proxy 127.0.0.1:端口
+adb reverse tcp:7897 tcp:7897
+adb shell settings put global http_proxy 127.0.0.1:7897
 # ... 验证 ...
+# 注意：Android 会把 http_proxy 拆成三个派生键，只删 http_proxy 会留下死代理！
 adb shell settings delete global http_proxy
-adb reverse --remove tcp:端口
+adb shell settings delete global global_http_proxy_host
+adb shell settings delete global global_http_proxy_port
+adb shell settings delete global global_http_proxy_exclusion_list
+adb shell settings delete global global_proxy_pac_url
+adb reverse --remove tcp:7897
+# 确认全部为空（否则所有 WiFi 都会显示"已连接但无互联网"感叹号）
+adb shell "settings list global | grep -i proxy"
 ```
-
+实测教训（2026-11-15）：只删 http_proxy 后，global_http_proxy_host=127.0.0.1 / global_http_proxy_port=7897 仍残留，设备所有 HTTP 流量指向已失效的 adb reverse 端口，结果换几个 WiFi 都显示感叹号。清掉上述五个键后 ping / generate_204 / 下载全部恢复。这是 root 后唯一被引入的网络配置变化，也是本次故障的主因。
+关于 captive_portal_mode：不要把「国内连不上 https://www.google.com/generate_204」当成故障原因 —— 该环境条件在 root 之前就存在，而 root 之前同一台机、同一网络并无感叹号，因此它解释不了 root 之后新增的故障。本机厂商出厂即带 captive_portal_detection_enabled=0，captive_portal_mode 原值为 null（未设置）。实测：代理清干净后，默认 mode=null 下系统仍拿不到 VALIDATED；设 captive_portal_mode 0 并重连 WiFi 后标记恢复。这属于跳过检测、绕过症状，不是修复；root 前为何不出现该现象缺少对照数据，此处不作定论。原值 null，随时可还原：adb shell settings delete global captive_portal_mode。代价是需要网页认证的 WiFi（酒店/校园网）不再自动弹登录页。
 ---
 
 ## 8. 恢复 / 救砖
@@ -634,6 +642,7 @@ python3 anti-brick/stock-images/restore.py
 | `mount -o remount,rw` 失败 | erofs 天生只读 | 见 1.1 |
 | GSF 崩溃 / Play 打不开账号 | `READ_DEVICE_CONFIG` 不可授予 | 7.1，改用 microG + Aurora |
 | Aurora 首屏 `connection closed` | 手机连不上 Google 服务器 | 7.6 配置手机侧代理 |
+| WiFi 显示「已连接但无互联网」、换几个网络都一样 | 测试代理后 global_http_proxy_host/port 残留（死代理；这是 global 设置，对所有网络生效） | 删除 7.6 列出的五个代理键并重连 WiFi；若 VALIDATED 标记仍不恢复，见 7.6 说明（captive_portal_mode 0 是可还原的绕过手段，不是修复） |
 
 ---
 

@@ -1,8 +1,8 @@
-# 中兴移动定制机ZTE W202DS Root + 安装谷歌商店（ microG / Aurora Store ）完全指南
+# ZTE W202DS Root + microG / Aurora Store 完全指南
 
-> 从「插上 USB 线却连不上 adb」开始，到最后能装 App、能救砖。
+> 从「插上 USB 线却连不上 adb」开始，到最后能装 App、能救砖，每一步都写清楚。
 > 真机实测记录：2026-11-07 ~ 11-09，所有结论都有命令输出或日志支撑。
-> 本文是**单台具体设备的实战记录**，供参考，未确定是否通用刷机教程。
+> 本文是**单台具体设备的实战记录**，不是通用刷机教程。
 
 ---
 
@@ -484,8 +484,51 @@ adb reverse --remove tcp:7897
 # 确认全部为空（否则所有 WiFi 都会显示"已连接但无互联网"感叹号）
 adb shell "settings list global | grep -i proxy"
 ```
-实测教训（2026-11-15）：只删 http_proxy 后，global_http_proxy_host=127.0.0.1 / global_http_proxy_port=7897 仍残留，设备所有 HTTP 流量指向已失效的 adb reverse 端口，结果换几个 WiFi 都显示感叹号。清掉上述五个键后 ping / generate_204 / 下载全部恢复。这是 root 后唯一被引入的网络配置变化，也是本次故障的主因。
-关于 captive_portal_mode：不要把「国内连不上 https://www.google.com/generate_204」当成故障原因 —— 该环境条件在 root 之前就存在，而 root 之前同一台机、同一网络并无感叹号，因此它解释不了 root 之后新增的故障。本机厂商出厂即带 captive_portal_detection_enabled=0，captive_portal_mode 原值为 null（未设置）。实测：代理清干净后，默认 mode=null 下系统仍拿不到 VALIDATED；设 captive_portal_mode 0 并重连 WiFi 后标记恢复。这属于跳过检测、绕过症状，不是修复；root 前为何不出现该现象缺少对照数据，此处不作定论。原值 null，随时可还原：adb shell settings delete global captive_portal_mode。代价是需要网页认证的 WiFi（酒店/校园网）不再自动弹登录页。
+
+> **实测教训（2026-11-15）**：只删 `http_proxy` 后，`global_http_proxy_host=127.0.0.1` / `global_http_proxy_port=7897` 仍残留，设备所有 HTTP 流量指向已失效的 adb reverse 端口，结果**换几个 WiFi 都显示感叹号**。清掉上述五个键后 ping / `generate_204` / 下载全部恢复。这是 root 后**唯一被引入的网络配置变化**，也是本次故障的主因。
+>
+> **关于 `captive_portal_mode 0`：不要用。** 它是 `MODE_IGNORE`，让系统**跳过整个门户探测**并直接标记 `VALIDATED`。感叹号是没了，但酒店 / 校园网这类需要网页认证的 WiFi **不会再自动弹登录页**。它只是绕过症状，不是修复。另外，「国内连不上 `https://www.google.com/generate_204`」也不能算作 root 后新增故障的原因 —— 该环境条件 root 之前同样存在；root 前为何不出现该现象缺少对照数据，此处不作定论。
+
+**保留门户登录页、同时消除感叹号的正确配置（实测通过，重启后仍生效）**
+
+原理：默认的 `MODE_PROMPT`（`captive_portal_mode` 为 `null`，即未设置）会做 HTTP 探测 —— 返回 `204` 判定有网（`VALIDATED`），返回 `302` 判定为 captive portal 并**弹出登录页**。这台机出厂带 `captive_portal_detection_enabled=0`（厂商关闭了标准探测，只剩展锐定制的 TCP polling），而默认 HTTPS 验证地址在国内不可达，导致探测不通过。重新启用探测并把地址指向国内可达的 `204` 服务即可让探测真正成功。
+
+```bash
+# 1) 恢复默认 PROMPT（不要设 mode 0，否则门户登录页不弹）
+adb shell settings delete global captive_portal_mode
+
+# 2) 重新启用出厂被关闭的门户探测
+adb shell settings put global captive_portal_detection_enabled 1
+
+# 3) 指向国内可达、返回 204 的验证地址；本机所有 HTTPS 验证地址均不可达，改用 HTTP 探测
+adb shell settings put global captive_portal_http_url  http://connect.rom.miui.com/generate_204
+adb shell settings put global captive_portal_https_url http://connect.rom.miui.com/generate_204
+adb shell settings put global captive_portal_use_https 0
+
+# 4) 重连 WiFi 触发重新探测
+adb shell su -c 'svc wifi disable'; sleep 3
+adb shell su -c 'svc wifi enable'
+```
+
+验证（应看到 `VALIDATED`，且探测真实通过）：
+
+```bash
+adb shell "dumpsys connectivity | grep 'WIFI CONNECTED' | head -1"
+adb shell "logcat -d | grep isCaptivePortal"
+# 期望日志：
+#   NetworkMonitor: isCaptivePortal: isSuccessful()=true isPortal()=false ...
+#   ConnectivityService: [101 WIFI] validation passed
+```
+
+`isPortal()=false` 只是当前家用网络不是门户；遇到返回 `302` 的网络该分支会变为 `true` 并弹登录页。实测重启后以上设置全部保留、`VALIDATED` 仍在，无需每次开机重设。验证地址可替换为同样实测返回 204 的 `http://connectivitycheck.gstatic.com/generate_204` 或 `http://www.google.cn/generate_204`，避免单点依赖第三方服务。
+
+还原成出厂状态（`captive_portal_mode` 出厂即为 `null`，无需改动）：
+
+```bash
+for k in captive_portal_http_url captive_portal_https_url captive_portal_use_https; do adb shell settings delete global $k; done
+adb shell settings put global captive_portal_detection_enabled 0
+```
+
 ---
 
 ## 8. 恢复 / 救砖
@@ -642,7 +685,7 @@ python3 anti-brick/stock-images/restore.py
 | `mount -o remount,rw` 失败 | erofs 天生只读 | 见 1.1 |
 | GSF 崩溃 / Play 打不开账号 | `READ_DEVICE_CONFIG` 不可授予 | 7.1，改用 microG + Aurora |
 | Aurora 首屏 `connection closed` | 手机连不上 Google 服务器 | 7.6 配置手机侧代理 |
-| WiFi 显示「已连接但无互联网」、换几个网络都一样 | 测试代理后 global_http_proxy_host/port 残留（死代理；这是 global 设置，对所有网络生效） | 删除 7.6 列出的五个代理键并重连 WiFi；若 VALIDATED 标记仍不恢复，见 7.6 说明（captive_portal_mode 0 是可还原的绕过手段，不是修复） |
+| WiFi 显示「已连接但无互联网」、换几个网络都一样 | ① 测试代理后 `global_http_proxy_host/port` 残留（死代理，global 设置对所有网络生效）；② 出厂 `detection_enabled=0` + 默认 HTTPS 验证地址国内不可达 | 删 7.6 的五个代理键；按 7.6「保留门户登录页的正确配置」启用探测并指向国内 204 地址，**不要**设 `captive_portal_mode 0` |
 
 ---
 

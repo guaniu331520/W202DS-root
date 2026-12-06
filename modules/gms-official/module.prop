@@ -1,0 +1,6 @@
+id=gms-official
+name=Official GMS (priv-app)
+version=1.0
+versionCode=1
+author=workbuddy
+description=Install official GMS into /product/priv-app via Magisk magic mount for Play Games dependency

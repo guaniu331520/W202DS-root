@@ -743,6 +743,7 @@ python3 anti-brick/stock-images/restore.py
 | `anti-brick/scripts/*` | 防变砖专用副本（同上，按目录归类） |
 | `anti-brick/stock-images/restore.py` | 分卷校验 + 合并 + 解压 |
 | `anti-brick/stock-images/manifest.json` | 分卷元数据与 SHA-256 |
+| `modules/gms-official/` | **成功方案**：官方 GMS 模块骨架 + 一键打包脚本（`build_module.py`），APK 需自备，见 7.1 |
 | `modules/*` | 历史 Magisk 模块（含已废弃/失败方案，仅作记录） |
 | `docs/`、`reports/`、`logs/` | 状态卡、探针报告、原始日志（均已脱敏） |
 
@@ -756,6 +757,7 @@ python3 anti-brick/stock-images/restore.py
 | 原厂镜像压缩分卷（17×5 MB） | ✅ | `anti-brick/stock-images/`，可由 `restore.py` 完整还原 |
 | 未切分的 `stock_backup.tar.gz`（80 MB） | ❌ | 可由分卷重建，不重复放 |
 | 单个 APK（Aurora / microG / FakeStore / 官方 GMS 三包） | ❌ | 体积大且属第三方或专有分发物，按 7.1 / 7.3 说明自行获取 |
+| `modules/gms-official/` 模块骨架 | ✅ | 配置 + 白名单 + 打包脚本；APK 由使用者从自有设备提取，脚本自动生成 zip |
 | `magisk_boot_a.img`、patched trustos、`part.0~7`、原厂单分区镜像 | ❌ | 设备特定二进制，本地保管在 `flash-tools/` |
 
 ---

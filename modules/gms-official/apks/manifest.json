@@ -1,0 +1,208 @@
+{
+  "generated": "2026-12-06",
+  "description": "Official GMS APKs for ZTE W202DS Magisk module gms-official",
+  "note": "Proprietary Google apps. Split into 5MB parts for GitHub upload. Rebuild with restore.py, then use build_module.py.",
+  "part_size_bytes": 5242880,
+  "part_count": 36,
+  "apks": [
+    {
+      "name": "GmsCore.apk",
+      "bytes": 115543710,
+      "sha256": "a2de13237e27901b83cb5ed042129d2cbf533634679bf63b8ff0c05ce043f397"
+    },
+    {
+      "name": "Phonesky.apk",
+      "bytes": 62447827,
+      "sha256": "a2eba7f37baf3d50fd373c8436cd99acd7589835c9d2b0c9ec4c3dca830d337b"
+    },
+    {
+      "name": "GoogleServicesFramework.apk",
+      "bytes": 7394360,
+      "sha256": "dd69b04b98d9b086138ac7b27924c9731c1c22357904a0ac40b53d720d13312b"
+    }
+  ],
+  "parts": [
+    {
+      "name": "gms-apks.part01",
+      "bytes": 5242880,
+      "sha256": "c181ab090fcc5da32ae3fa2afb0441aa43292c9563df97c7ce021d982aedb39e"
+    },
+    {
+      "name": "gms-apks.part02",
+      "bytes": 5242880,
+      "sha256": "f3d765fa5c253375c87765afc26e70e9091b2fc87f7a7218a3567b2ee5090365"
+    },
+    {
+      "name": "gms-apks.part03",
+      "bytes": 5242880,
+      "sha256": "69736ef816457cd9c29d3f03cd0ccb36cc113cefe68f3162f2fc5114499e0a2a"
+    },
+    {
+      "name": "gms-apks.part04",
+      "bytes": 5242880,
+      "sha256": "6a6163bd3279f251ad89f20b07c337d62b083991c82ec6ef1d8003f87731ac31"
+    },
+    {
+      "name": "gms-apks.part05",
+      "bytes": 5242880,
+      "sha256": "507df1dc1f87fd7e4d63170bdb3c4509fb8581493640280f45adefe425dd0866"
+    },
+    {
+      "name": "gms-apks.part06",
+      "bytes": 5242880,
+      "sha256": "8cb4af4c612221eeaa584229cf63f5d66980b181027f5d7f9dcf62c851a7aa1f"
+    },
+    {
+      "name": "gms-apks.part07",
+      "bytes": 5242880,
+      "sha256": "3bb249488e8e541bc0133ae127b9255c7dd503d113a71270fac48c96dbe374a7"
+    },
+    {
+      "name": "gms-apks.part08",
+      "bytes": 5242880,
+      "sha256": "754ec05e57d5723ba5f4a493c63a2eb1d0e3b87b6293f7435e466de4ec97f928"
+    },
+    {
+      "name": "gms-apks.part09",
+      "bytes": 5242880,
+      "sha256": "b4e41d5f567c557823a30d0bef37cc595302c4430d2c814beac10eb12f851382"
+    },
+    {
+      "name": "gms-apks.part10",
+      "bytes": 5242880,
+      "sha256": "18d37de8d155861ee42ad841027750535bcadf1b92cde0344558b083c88e07fa"
+    },
+    {
+      "name": "gms-apks.part11",
+      "bytes": 5242880,
+      "sha256": "4ef3f102e5aed2366cc042b2034b3449f3cbe14930ee0fd78cba143180d94dd1"
+    },
+    {
+      "name": "gms-apks.part12",
+      "bytes": 5242880,
+      "sha256": "22ead607b5049f08850b04e4dc15b7a00ab8ffc65c075e9f82a51df0f5c79f45"
+    },
+    {
+      "name": "gms-apks.part13",
+      "bytes": 5242880,
+      "sha256": "bf93ca8ebf155443522ecc2a1c3227cb722fe5231bdb72b2a78019bd4ea95a63"
+    },
+    {
+      "name": "gms-apks.part14",
+      "bytes": 5242880,
+      "sha256": "2d240793dcee1681dbda7639ae3ef2bad1fb399f9cd50c3b1764f12292526077"
+    },
+    {
+      "name": "gms-apks.part15",
+      "bytes": 5242880,
+      "sha256": "c9ae0d8defcc056b1a611c01746881340ec7ebe3a4b6dd1ce588d536be84696b"
+    },
+    {
+      "name": "gms-apks.part16",
+      "bytes": 5242880,
+      "sha256": "6992ec617cec2570732b076c5488760fb571a31176b5fc9675c64dcb9a74ac74"
+    },
+    {
+      "name": "gms-apks.part17",
+      "bytes": 5242880,
+      "sha256": "4a76e7f5b9594c60f915d4013f298d9fca2c83f219db222b45bf18b01fe50564"
+    },
+    {
+      "name": "gms-apks.part18",
+      "bytes": 5242880,
+      "sha256": "0deef187ac1f7e44adcea5d10e022cbc5227faac3571544c12140e216c421500"
+    },
+    {
+      "name": "gms-apks.part19",
+      "bytes": 5242880,
+      "sha256": "492c85eaa529ab1f82aeab32086602b76a1ff337cf48390327e9bae4dd4895b4"
+    },
+    {
+      "name": "gms-apks.part20",
+      "bytes": 5242880,
+      "sha256": "6e51bf8aebfdadfa16185aa94115985f96b2627f5b74153390792ecbb67f8c9d"
+    },
+    {
+      "name": "gms-apks.part21",
+      "bytes": 5242880,
+      "sha256": "71915152b4b8049b7dc88e7aa0104d1fd014f2ba87ec326b56f41d28ccfe410b"
+    },
+    {
+      "name": "gms-apks.part22",
+      "bytes": 5242880,
+      "sha256": "61f33f99f1052cd649abf9c513e0baeac09b2abc0e44d17f37e1607a6a84524e"
+    },
+    {
+      "name": "gms-apks.part23",
+      "bytes": 5242880,
+      "sha256": "6683201539758685d0e5595b9cb555f58c16baf4f25836c33bb619a3d72e5e42"
+    },
+    {
+      "name": "gms-apks.part24",
+      "bytes": 5242880,
+      "sha256": "4df7da5dc7e39b1845bc3c9f2c303424c0ce416e83df2f8f0b8d13e7d219d1ff"
+    },
+    {
+      "name": "gms-apks.part25",
+      "bytes": 5242880,
+      "sha256": "1c1ca6ab5709c5e1e35ff307dc45144a27d442ea771ce8abac7d5ad4d0b09b69"
+    },
+    {
+      "name": "gms-apks.part26",
+      "bytes": 5242880,
+      "sha256": "dbcc64d6d0485ca31ac884c2e90c0f467f58872febb9994adfbcf95e975cf624"
+    },
+    {
+      "name": "gms-apks.part27",
+      "bytes": 5242880,
+      "sha256": "97c26ee02092029c726573b6b4e92ebb495ea3bfc1c4833183aba9b7c35d301c"
+    },
+    {
+      "name": "gms-apks.part28",
+      "bytes": 5242880,
+      "sha256": "9a257e47af3f6d8129e646624894ee6ab16c5b5a470981ff88a8de2d0f5d0697"
+    },
+    {
+      "name": "gms-apks.part29",
+      "bytes": 5242880,
+      "sha256": "92d26bd5847690bd70f6f0db04d12b3e1b04dc11297c4dfb226201d2ec3824c6"
+    },
+    {
+      "name": "gms-apks.part30",
+      "bytes": 5242880,
+      "sha256": "3d9356c856844fd6cd8d273c00fd9f5bd38987d1da0ab3cc80bb6bc2b7cf34b4"
+    },
+    {
+      "name": "gms-apks.part31",
+      "bytes": 5242880,
+      "sha256": "2e40ce788ad1ffb56e2362d9860e71a3662cde76b1c6c794947fcd238bd5c79a"
+    },
+    {
+      "name": "gms-apks.part32",
+      "bytes": 5242880,
+      "sha256": "ee36d92990f0f56a8b1a8638b13cce9901177879c974ee58b212c05c2bec0e53"
+    },
+    {
+      "name": "gms-apks.part33",
+      "bytes": 5242880,
+      "sha256": "0951e7932dc3b49d358f11b7c185f93fe5594b13d89f6d3e93c2794be0661fb3"
+    },
+    {
+      "name": "gms-apks.part34",
+      "bytes": 5242880,
+      "sha256": "f6e0a5744c283696ea65df1b5ff1c2db2db05fae02225586a6f887241fd100a6"
+    },
+    {
+      "name": "gms-apks.part35",
+      "bytes": 5242880,
+      "sha256": "9dccf945fca7328fdb67baa18213fd73f6632646ac59a65d51925aa5bba7d22d"
+    },
+    {
+      "name": "gms-apks.part36",
+      "bytes": 1885097,
+      "sha256": "fdc5e86e42bee2006fa2062ccc883b80d1bd9b70778dddfc55be0b54683d5745"
+    }
+  ],
+  "combined_bytes": 185385897,
+  "combined_sha256": "c405183400a0dab702a1e1cc38814a8cc0543dde0c903c51706fee22af079ac4"
+}

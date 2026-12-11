@@ -734,7 +734,7 @@ python3 anti-brick/stock-images/restore.py
 | `scripts/probe_device.py` | 只读设备体检（通道建立后第一步） |
 | `scripts/usb_guid_fix.ps1` | 修复 Windows ADB 接口 GUID（3.2 根因） |
 | `scripts/download_apks.py` | 分段下载 microG / Aurora APK，支持镜像与断点续传 |
-| `gms_official_module/`（工作目录，未入库） | 官方 GMS Magisk 模块模板，结构见 7.1；APK 需自备 |
+| `modules/gms-official/apks/restore.py` | 校验 36 个分卷 → 合并 → 切回 3 个 GMS APK 并逐个验证哈希 |
 | `scripts/make_stock_archive.py` | 打包 `stock_backup/` 并切成 5 MB 分卷 + 生成哈希清单 |
 | `scripts/probe_device.py`、`auto_backup.py` | 体检与自动备份 |
 | `scripts/verify_partition.py`、`verify_rescue.py`、`verify_writeback.py` | 分区校验与救援验证链 |
@@ -743,8 +743,8 @@ python3 anti-brick/stock-images/restore.py
 | `anti-brick/scripts/*` | 防变砖专用副本（同上，按目录归类） |
 | `anti-brick/stock-images/restore.py` | 分卷校验 + 合并 + 解压 |
 | `anti-brick/stock-images/manifest.json` | 分卷元数据与 SHA-256 |
-| `modules/gms-official/` | **成功方案**：官方 GMS 模块骨架 + 一键打包脚本（`build_module.py`），APK 需自备，见 7.1 |
-| `modules/*` | 历史 Magisk 模块（含已废弃/失败方案，仅作记录） |
+| `modules/gms-official/` | **成功方案**：官方 GMS 模块骨架 + 一键打包脚本（`build_module.py`）+ APK 分卷，见 7.1 |
+| `modules/adbroot_module/` | adb root 开关模块（失败方案，仅作记录；正确做法见 5 章 Manager Shell 开关） |
 | `docs/`、`reports/`、`logs/` | 状态卡、探针报告、原始日志（均已脱敏） |
 
 ---
@@ -756,8 +756,9 @@ python3 anti-brick/stock-images/restore.py
 | 文档、脚本、日志、报告 | ✅ | 全库脱敏：序列号 → `<DEVICE_SERIAL>`，本机绝对路径 → `<WORKDIR>` |
 | 原厂镜像压缩分卷（17×5 MB） | ✅ | `anti-brick/stock-images/`，可由 `restore.py` 完整还原 |
 | 未切分的 `stock_backup.tar.gz`（80 MB） | ❌ | 可由分卷重建，不重复放 |
-| 单个 APK（Aurora / microG / FakeStore / 官方 GMS 三包） | ❌ | 体积大且属第三方或专有分发物，按 7.1 / 7.3 说明自行获取 |
-| `modules/gms-official/` 模块骨架 | ✅ | 配置 + 白名单 + 打包脚本；APK 由使用者从自有设备提取，脚本自动生成 zip |
+| 官方 GMS 三包 APK | ✅ | 切成 36×5 MB 分卷放 `modules/gms-official/apks/`，`restore.py` 校验合并；见该目录 README |
+| 单个 APK（Aurora / microG / FakeStore） | ❌ | 第三方分发物，按 7.3 说明自行获取 |
+| `modules/gms-official/` 模块骨架 | ✅ | 配置 + 白名单 + 打包脚本 + APK 分卷；`restore.py` 还原后 `build_module.py` 一键成 zip |
 | `magisk_boot_a.img`、patched trustos、`part.0~7`、原厂单分区镜像 | ❌ | 设备特定二进制，本地保管在 `flash-tools/` |
 
 ---
